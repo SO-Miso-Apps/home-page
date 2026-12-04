@@ -196,5 +196,45 @@
       }
     ],
     "rating": null
+  },
+  "so-resale-ledger": {
+    "icon": "https://cdn.shopify.com/app-store/listing_images/9318efc0f6297381f72df7a9b2168bf9/icon/CLLgw7aDsJcDEAE=.jpeg",
+    "media": [
+      {
+        "type": "video",
+        "youtubeId": "f_m_4HcH1as"
+      },
+      {
+        "type": "image",
+        "src": "https://cdn.shopify.com/app-store/listing_images/9318efc0f6297381f72df7a9b2168bf9/desktop_screenshot/CMvDkNmCsJcDEAE=.png",
+        "alt": "Dashboard with consignment sales, balances owed and to-dos"
+      },
+      {
+        "type": "image",
+        "src": "https://cdn.shopify.com/app-store/listing_images/9318efc0f6297381f72df7a9b2168bf9/desktop_screenshot/CPXTm9mCsJcDEAE=.png",
+        "alt": "Intake table adding several items for one consignor"
+      },
+      {
+        "type": "image",
+        "src": "https://cdn.shopify.com/app-store/listing_images/9318efc0f6297381f72df7a9b2168bf9/desktop_screenshot/CNz1pdmCsJcDEAE=.png",
+        "alt": "Consignor ledger with sales, a refund, a payout and balance"
+      },
+      {
+        "type": "image",
+        "src": "https://cdn.shopify.com/app-store/listing_images/9318efc0f6297381f72df7a9b2168bf9/desktop_screenshot/CJzasNmCsJcDEAE=.png",
+        "alt": "Payout run paying three consignors by store credit"
+      },
+      {
+        "type": "image",
+        "src": "https://cdn.shopify.com/app-store/listing_images/9318efc0f6297381f72df7a9b2168bf9/desktop_screenshot/CLrvutmCsJcDEAE=.png",
+        "alt": "Read-only consignor portal on a phone with balance and items"
+      },
+      {
+        "type": "image",
+        "src": "https://cdn.shopify.com/app-store/listing_images/9318efc0f6297381f72df7a9b2168bf9/desktop_screenshot/CL2wxdmCsJcDEAE=.png",
+        "alt": "Shopify POS consignor lookup and quick intake"
+      }
+    ],
+    "rating": null
   }
 }

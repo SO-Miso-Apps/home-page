@@ -208,6 +208,29 @@
         }
       },
       {
+        "id": "app-resale-ledger",
+        "slug": "so-resale-ledger",
+        "status": "published",
+        "data": {
+          "name": "SO: Resale Ledger",
+          "tagline": "Know exactly what you owe each consignor. Consignment splits, scheduled markdowns and payouts on the Shopify store and POS you already run.",
+          "badge": "Consignment",
+          "sort_order": 5,
+          "app_store_url": "https://apps.shopify.com/so-resale-ledger",
+          "seo_title": "SO: Resale Ledger — consignment app for Shopify and POS",
+          "seo_description": "Consignment app for Shopify and POS: track consignor splits, run scheduled markdowns, pay consignors in one run and give each a private statement.",
+          "features": [
+            { "title": "Take in a whole bag at once, each item a product with SKU and barcode", "description": "Print barcode labels as soon as intake is done." },
+            { "title": "Every sale and refund updates the consignor's share", "description": "Always know what you owe, sale by sale." },
+            { "title": "A split and term per consignor, with scheduled markdowns and expiry", "description": "Aged stock marks itself down without manual edits." },
+            { "title": "Pay everyone in one run by cash, check, transfer or store credit", "description": "Each consignor gets a private statement." }
+          ],
+          "hero": [
+            { "_type": "block", "_key": "rl-h1", "style": "normal", "children": [{ "_type": "span", "_key": "rl-h1s", "text": "Know exactly what you owe each consignor." }] }
+          ]
+        }
+      },
+      {
         "id": "app-pactly",
         "slug": "pactly-b2b-company-pricing",
         "status": "published",
@@ -358,6 +381,31 @@
           ],
           "hero": [
             { "_type": "block", "_key": "pc-vi-h1", "style": "normal", "children": [{ "_type": "span", "_key": "pc-vi-h1s", "text": "Mỗi khách B2B một mức giá đã thoả thuận." }] }
+          ]
+        }
+      },
+      {
+        "id": "app-resale-ledger-vi",
+        "slug": "so-resale-ledger",
+        "locale": "vi",
+        "translationOf": "app-resale-ledger",
+        "status": "published",
+        "data": {
+          "name": "SO: Resale Ledger",
+          "tagline": "Biết chính xác bạn nợ mỗi người ký gửi bao nhiêu. Chia tiền ký gửi, giảm giá theo lịch và trả tiền ngay trên Shopify và POS bạn đang dùng.",
+          "badge": "Ký gửi",
+          "sort_order": 5,
+          "app_store_url": "https://apps.shopify.com/so-resale-ledger",
+          "seo_title": "SO: Resale Ledger — app ký gửi cho Shopify và POS",
+          "seo_description": "Quản lý hàng ký gửi trên Shopify và POS: tự chia tiền cho người ký gửi, giảm giá theo lịch, trả tiền một lượt và gửi sao kê riêng cho từng người.",
+          "features": [
+            { "title": "Nhập cả túi hàng một lần, mỗi món thành một sản phẩm có SKU và mã vạch", "description": "In nhãn mã vạch ngay sau khi nhập." },
+            { "title": "Mỗi lần bán và hoàn tiền tự cập nhật phần của người ký gửi", "description": "Luôn biết mình đang nợ ai bao nhiêu." },
+            { "title": "Tỷ lệ chia và thời hạn riêng cho từng người, kèm giảm giá và hết hạn theo lịch", "description": "Hàng cũ tự giảm giá mà không cần sửa tay." },
+            { "title": "Trả tiền cho mọi người một lượt bằng tiền mặt, séc, chuyển khoản hoặc store credit", "description": "Mỗi người ký gửi có một trang sao kê riêng." }
+          ],
+          "hero": [
+            { "_type": "block", "_key": "rl-vi-h1", "style": "normal", "children": [{ "_type": "span", "_key": "rl-vi-h1s", "text": "Biết chính xác bạn nợ mỗi người ký gửi bao nhiêu." }] }
           ]
         }
       }

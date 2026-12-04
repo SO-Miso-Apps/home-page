@@ -55,7 +55,7 @@ ${ourAppsBrief()}
 
 Choosing a topic:
 - Pick what a merchant or developer would actually type into Google or ask an AI assistant: concrete, specific, with clear search intent.
-- About two in three topics should sit in a niche where one of our live apps is relevant (wishlists, back in stock and price drop alerts, sticky add to cart, product edit history and backups, tagging, B2B and company pricing, shipping rules and delivery dates). The rest can be any Shopify topic merchants care about.
+- About two in three topics should sit in a niche where one of our live apps is relevant (wishlists, back in stock and price drop alerts, sticky add to cart, product edit history and backups, tagging, B2B and company pricing, shipping rules and delivery dates, consignment and resale shops). The rest can be any Shopify topic merchants care about.
 - Never repeat a topic or angle already on the blog. A new angle on a covered niche is fine.
 - research topics must be questions that published evidence can answer. Do not pick one that would need data nobody has published.`;
 

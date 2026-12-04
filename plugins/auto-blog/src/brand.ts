@@ -15,7 +15,7 @@ export const BRAND = {
 	publisher: "Miso Apps" as Publisher,
 	sisterStudio: "Themivo" as Publisher,
 	whoWeAre:
-		"Miso Apps, and its sister studio Themivo (same team), build focused Shopify apps and design and customize Shopify themes. Our apps cover store automation (tagging, product history), conversion and AI-readable store data.",
+		"Miso Apps, and its sister studio Themivo (same team), build focused Shopify apps and design and customize Shopify themes. Our apps cover store automation (tagging, product history), wishlists and alerts, shipping rules and consignment for resale shops.",
 
 	/** Field names of the `posts` collection in this site's seed. */
 	fields: {
