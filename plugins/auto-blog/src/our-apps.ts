@@ -5,7 +5,8 @@
  *
  * Facts (pricing, features, ratings) checked on the App Store listings on 2026-11-03 (Pactly and SO: Shipping rules on 2026-11-04). Update this file when a
  * listing, price or feature changes, or when a new app goes live. Never list an
- * app here before its App Store page is public.
+ * app here before its App Store page is public. SO: Resale Ledger added from its
+ * listing on 2026-12-04.
  */
 
 import { BRAND } from "./brand.js";
@@ -173,6 +174,35 @@ export const OUR_APPS: OurApp[] = [
 		limits: [
 			"Launched in October 2026, so it has no reviews yet",
 			"Controls which existing delivery methods show and how; it does not calculate carrier rates or print labels",
+			"English only",
+		],
+	},
+	{
+		name: "SO: Resale Ledger",
+		publisher: "Miso Apps",
+		url: "https://apps.shopify.com/so-resale-ledger",
+		niches: [
+			"consignment apps",
+			"consignor payouts and splits",
+			"resale, thrift and vintage shop management",
+			"consignment for shopify pos",
+			"scheduled markdowns for consigned items",
+		],
+		rating: "No reviews yet",
+		pricing:
+			"Starter $29/month (up to 100 active consignors). Shop $59/month (unlimited active consignors). Both plans include intake with barcode labels, the ledger, markdowns and payout runs, the consignor portal and the POS tile. 14-day free trial; no free plan.",
+		features: [
+			"Take in a whole bag at once: each item becomes a Shopify product with a SKU and a barcode label",
+			"Every sale and refund records the consignor's share automatically; products, inventory and orders stay in Shopify",
+			"A split and term per consignor, with scheduled markdowns and expiry",
+			"Pay everyone in one run by cash, check, bank transfer or store credit, with a printable statement and CSV export",
+			"A private, read-only portal where each consignor sees their items, sales, balance and payouts",
+			"Shopify POS tile for consignor lookup and quick intake at the counter; Shopify Flow triggers for expired items and payouts ready",
+		],
+		limits: [
+			"Launched in December 2026, so it has no reviews yet",
+			"No free plan (from $29/month after the 14-day trial)",
+			"One location and one currency: inventory is set at the primary location and amounts use the shop currency",
 			"English only",
 		],
 	},

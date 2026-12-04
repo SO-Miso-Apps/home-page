@@ -15,6 +15,7 @@ const HANDLES = [
   "so-history-revert",
   "so-shipping-rules",
   "pactly-b2b-company-pricing",
+  "so-resale-ledger",
 ];
 
 const OUT = new URL("../src/app-store-media.json", import.meta.url);
