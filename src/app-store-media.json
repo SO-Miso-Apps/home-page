@@ -43,37 +43,6 @@
       "count": 3
     }
   },
-  "so-sticky-add-to-cart": {
-    "icon": "https://cdn.shopify.com/app-store/listing_images/9e6a49bd1bad358f8861e1ce835a686b/icon/COGo5ZTr0pADEAE=.png",
-    "media": [
-      {
-        "type": "image",
-        "src": "https://cdn.shopify.com/app-store/listing_images/9e6a49bd1bad358f8861e1ce835a686b/promotional_image/CJPG7ZTr0pADEAE=.png",
-        "alt": "SO: Sticky Add To Cart"
-      },
-      {
-        "type": "image",
-        "src": "https://cdn.shopify.com/app-store/listing_images/9e6a49bd1bad358f8861e1ce835a686b/desktop_screenshot/CLnz95Tr0pADEAE=.png",
-        "alt": "Accelerate the buying journey"
-      },
-      {
-        "type": "image",
-        "src": "https://cdn.shopify.com/app-store/listing_images/9e6a49bd1bad358f8861e1ce835a686b/desktop_screenshot/COvYgJXr0pADEAE=.png",
-        "alt": "Desktop support"
-      },
-      {
-        "type": "image",
-        "src": "https://cdn.shopify.com/app-store/listing_images/9e6a49bd1bad358f8861e1ce835a686b/desktop_screenshot/CPHSiZXr0pADEAE=.png",
-        "alt": "Great Support"
-      },
-      {
-        "type": "image",
-        "src": "https://cdn.shopify.com/app-store/listing_images/9e6a49bd1bad358f8861e1ce835a686b/desktop_screenshot/CNzDkpXr0pADEAE=.png",
-        "alt": "Multi-Language Support"
-      }
-    ],
-    "rating": null
-  },
   "so-history-revert": {
     "icon": "https://cdn.shopify.com/app-store/listing_images/daa016f199f6abf2f99753f8a4196fcc/icon/CIqoteeVsZEDEAE=.png",
     "media": [
@@ -122,80 +91,43 @@
     "media": [
       {
         "type": "video",
-        "youtubeId": "HMzW0l2EuFc"
+        "youtubeId": "fm5nzVyDUg4"
       },
       {
         "type": "image",
-        "src": "https://cdn.shopify.com/app-store/listing_images/c094dfb6b96230506ea50ba286c37747/desktop_screenshot/CJzL-Nz0qpcDEAE=.png",
-        "alt": "Hide, show, rename or reorder delivery methods"
+        "src": "https://cdn.shopify.com/app-store/listing_images/c094dfb6b96230506ea50ba286c37747/desktop_screenshot/CM2ezPHrkpgDEAE=.png",
+        "alt": "Checkout shows only the rates that fit"
       },
       {
         "type": "image",
-        "src": "https://cdn.shopify.com/app-store/listing_images/c094dfb6b96230506ea50ba286c37747/desktop_screenshot/COulhN30qpcDEAE=.png",
-        "alt": "Choosing from 36 order conditions"
+        "src": "https://cdn.shopify.com/app-store/listing_images/c094dfb6b96230506ea50ba286c37747/desktop_screenshot/CLyE1_HrkpgDEAE=.png",
+        "alt": "Match any order with 34 conditions"
       },
       {
         "type": "image",
-        "src": "https://cdn.shopify.com/app-store/listing_images/c094dfb6b96230506ea50ba286c37747/desktop_screenshot/CIuZkN30qpcDEAE=.png",
-        "alt": "Building a rule visually with IF and THEN"
+        "src": "https://cdn.shopify.com/app-store/listing_images/c094dfb6b96230506ea50ba286c37747/desktop_screenshot/CN_p5PHrkpgDEAE=.png",
+        "alt": "Hide,show,move or rename"
       },
       {
         "type": "image",
-        "src": "https://cdn.shopify.com/app-store/listing_images/c094dfb6b96230506ea50ba286c37747/desktop_screenshot/CNrXm930qpcDEAE=.png",
-        "alt": "Adding estimated delivery dates to a delivery method"
+        "src": "https://cdn.shopify.com/app-store/listing_images/c094dfb6b96230506ea50ba286c37747/desktop_screenshot/CNr57vHrkpgDEAE=.png",
+        "alt": "Put the arrival date in the rate's name"
       },
       {
         "type": "image",
-        "src": "https://cdn.shopify.com/app-store/listing_images/c094dfb6b96230506ea50ba286c37747/desktop_screenshot/CNngp930qpcDEAE=.png",
-        "alt": "Exporting and importing rules between stores"
+        "src": "https://cdn.shopify.com/app-store/listing_images/c094dfb6b96230506ea50ba286c37747/desktop_screenshot/CMKV-fHrkpgDEAE=.png",
+        "alt": "Start from a template, not a blank page"
       },
       {
         "type": "image",
-        "src": "https://cdn.shopify.com/app-store/listing_images/c094dfb6b96230506ea50ba286c37747/desktop_screenshot/CPHtst30qpcDEAE=.png",
-        "alt": "Checkout showing only the allowed delivery method"
+        "src": "https://cdn.shopify.com/app-store/listing_images/c094dfb6b96230506ea50ba286c37747/desktop_screenshot/COn_gvLrkpgDEAE=.png",
+        "alt": "Every rule in one list. Copy it to your next store"
       }
     ],
-    "rating": null
-  },
-  "pactly-b2b-company-pricing": {
-    "icon": "https://cdn.shopify.com/app-store/listing_images/f7003440101b35b2cecadf02073bd3ad/icon/CPHmqffutJcDEAE=.png",
-    "media": [
-      {
-        "type": "video",
-        "youtubeId": "s3I1mmUNbAQ"
-      },
-      {
-        "type": "image",
-        "src": "https://cdn.shopify.com/app-store/listing_images/f7003440101b35b2cecadf02073bd3ad/desktop_screenshot/CPCHl9vIy5cDEAE=.png",
-        "alt": "Tier list with seven B2B price tiers past the catalog limit"
-      },
-      {
-        "type": "image",
-        "src": "https://cdn.shopify.com/app-store/listing_images/f7003440101b35b2cecadf02073bd3ad/desktop_screenshot/CKiVo9vIy5cDEAE=.png",
-        "alt": "Product page showing a B2B buyer's price and checkout discount"
-      },
-      {
-        "type": "image",
-        "src": "https://cdn.shopify.com/app-store/listing_images/f7003440101b35b2cecadf02073bd3ad/desktop_screenshot/CIfLr9vIy5cDEAE=.png",
-        "alt": "Tier editor with storewide, collection and product rules"
-      },
-      {
-        "type": "image",
-        "src": "https://cdn.shopify.com/app-store/listing_images/f7003440101b35b2cecadf02073bd3ad/desktop_screenshot/CPH-u9vIy5cDEAE=.png",
-        "alt": "Companies table assigning price tiers to companies and locations"
-      },
-      {
-        "type": "image",
-        "src": "https://cdn.shopify.com/app-store/listing_images/f7003440101b35b2cecadf02073bd3ad/desktop_screenshot/CJroxtvIy5cDEAE=.png",
-        "alt": "Fixed price table per variant and tier, with CSV import"
-      },
-      {
-        "type": "image",
-        "src": "https://cdn.shopify.com/app-store/listing_images/f7003440101b35b2cecadf02073bd3ad/desktop_screenshot/CJWK0dvIy5cDEAE=.png",
-        "alt": "Price simulator showing a buyer's price and the rule behind it"
-      }
-    ],
-    "rating": null
+    "rating": {
+      "value": 5,
+      "count": 1
+    }
   },
   "so-resale-ledger": {
     "icon": "https://cdn.shopify.com/app-store/listing_images/9318efc0f6297381f72df7a9b2168bf9/icon/CLLgw7aDsJcDEAE=.jpeg",

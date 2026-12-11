@@ -40,7 +40,7 @@ export const TYPE_INFO: Record<ArticleType, TypeInfo> = {
 	howto: {
 		label: "How-to / tutorial",
 		family: "guide",
-		examples: ["How to add a wishlist to Shopify", "How to add a sticky add to cart button in Shopify"],
+		examples: ["How to add a wishlist to Shopify", "How to undo a bulk product edit in Shopify"],
 		kicker: "HOW-TO GUIDE",
 		category: "how-to",
 		share: 0.2,
@@ -70,7 +70,7 @@ export const TYPE_INFO: Record<ArticleType, TypeInfo> = {
 	best: {
 		label: "Comparison: best apps",
 		family: "comparison",
-		examples: ["Best wishlist apps for Shopify", "Best sticky add to cart apps for Shopify"],
+		examples: ["Best wishlist apps for Shopify", "Best shipping rules apps for Shopify"],
 		kicker: "BEST APPS COMPARED",
 		category: "app-comparisons",
 		share: 0.12,

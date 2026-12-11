@@ -135,31 +135,6 @@
         }
       },
       {
-        "id": "app-sticky-atc",
-        "slug": "so-sticky-add-to-cart",
-        "status": "published",
-        "data": {
-          "name": "SO: Sticky Add To Cart",
-          "tagline": "Keep the purchase action visible as shoppers browse. The bar is customizable, responsive, and focused on improving product-page conversion.",
-          "badge": "Conversion",
-          "sort_order": 2,
-          "rating_value": 5.0,
-          "review_count": 1,
-          "app_store_url": "https://apps.shopify.com/so-sticky-add-to-cart",
-          "seo_title": "SO: Sticky Add To Cart — always-visible purchase action",
-          "seo_description": "A customizable, responsive sticky add-to-cart bar focused on improving Shopify product-page conversion.",
-          "features": [
-            { "title": "Always-visible add-to-cart action", "description": "The purchase action follows the shopper through the page." },
-            { "title": "Mobile and desktop responsive layouts", "description": "One bar that fits every theme and screen." },
-            { "title": "Design controls for store theme fit", "description": "Match colors, copy, and placement to your brand." },
-            { "title": "Performance tracking for experiments", "description": "Measure the impact of each variant." }
-          ],
-          "hero": [
-            { "_type": "block", "_key": "sa-h1", "style": "normal", "children": [{ "_type": "span", "_key": "sa-h1s", "text": "Keep the buy button one tap away." }] }
-          ]
-        }
-      },
-      {
         "id": "app-history-revert",
         "slug": "so-product-history-revert",
         "status": "published",
@@ -231,29 +206,6 @@
         }
       },
       {
-        "id": "app-pactly",
-        "slug": "pactly-b2b-company-pricing",
-        "status": "published",
-        "data": {
-          "name": "Pactly: B2B Company Pricing",
-          "tagline": "Give every B2B company and location the prices it negotiated, past the native catalog limit. Built for wholesale stores on Shopify Companies without Plus.",
-          "badge": "B2B pricing",
-          "sort_order": 5,
-          "app_store_url": "https://apps.shopify.com/pactly-b2b-company-pricing",
-          "seo_title": "Pactly: B2B Company Pricing — price tiers for Shopify Companies",
-          "seo_description": "Add B2B price tiers on top of native Shopify Companies for Basic, Grow and Advanced stores, per company or location, with fixed prices and CSV import.",
-          "features": [
-            { "title": "Price tiers from storewide, collection and product discounts", "description": "Turn every negotiated deal into a reusable tier." },
-            { "title": "Assign a tier to a company or a single location", "description": "Bulk-assign from one table, with location overrides." },
-            { "title": "Fixed net prices per variant, with CSV import and export", "description": "Set contract prices to the cent." },
-            { "title": "Buyers see their price on product pages and pay it at checkout", "description": "Check any buyer's price first in the simulator." }
-          ],
-          "hero": [
-            { "_type": "block", "_key": "pc-h1", "style": "normal", "children": [{ "_type": "span", "_key": "pc-h1s", "text": "Every B2B account gets the price it negotiated." }] }
-          ]
-        }
-      },
-      {
         "id": "app-auto-tags-vi",
         "slug": "so-auto-tags-all-in-one",
         "locale": "vi",
@@ -277,33 +229,6 @@
           ],
           "hero": [
             { "_type": "block", "_key": "auto-tags-vi-h-1", "style": "normal", "children": [{ "_type": "span", "_key": "auto-tags-vi-h-1s", "text": "Dữ liệu cửa hàng gọn gàng mà không cần làm thủ công." }] }
-          ]
-        }
-      },
-      {
-        "id": "app-sticky-atc-vi",
-        "slug": "so-sticky-add-to-cart",
-        "locale": "vi",
-        "translationOf": "app-sticky-atc",
-        "status": "published",
-        "data": {
-          "name": "SO: Sticky Add To Cart",
-          "tagline": "Giữ nút mua hàng luôn hiển thị khi khách lướt trang. Thanh có thể tuỳ chỉnh, tương thích mọi màn hình và tập trung vào tăng tỉ lệ chuyển đổi trang sản phẩm.",
-          "badge": "Chuyển đổi",
-          "sort_order": 2,
-          "rating_value": 5.0,
-          "review_count": 1,
-          "app_store_url": "https://apps.shopify.com/so-sticky-add-to-cart",
-          "seo_title": "SO: Sticky Add To Cart — nút mua hàng luôn hiển thị",
-          "seo_description": "Thanh thêm vào giỏ cố định, tuỳ chỉnh được và tương thích mọi màn hình, giúp tăng chuyển đổi trang sản phẩm Shopify.",
-          "features": [
-            { "title": "Nút thêm vào giỏ luôn hiển thị", "description": "Nút mua hàng đi theo khách suốt trang." },
-            { "title": "Bố cục tương thích di động và máy tính", "description": "Một thanh hợp với mọi theme và mọi màn hình." },
-            { "title": "Tuỳ chỉnh giao diện theo theme cửa hàng", "description": "Khớp màu sắc, nội dung và vị trí với thương hiệu." },
-            { "title": "Theo dõi hiệu quả cho các thử nghiệm", "description": "Đo tác động của từng phiên bản." }
-          ],
-          "hero": [
-            { "_type": "block", "_key": "sticky-atc-vi-h-1", "style": "normal", "children": [{ "_type": "span", "_key": "sticky-atc-vi-h-1s", "text": "Nút mua hàng luôn chỉ cách một lần chạm." }] }
           ]
         }
       },
@@ -356,31 +281,6 @@
           ],
           "hero": [
             { "_type": "block", "_key": "sr-vi-h1", "style": "normal", "children": [{ "_type": "span", "_key": "sr-vi-h1s", "text": "Đúng phương thức giao hàng cho từng đơn." }] }
-          ]
-        }
-      },
-      {
-        "id": "app-pactly-vi",
-        "slug": "pactly-b2b-company-pricing",
-        "locale": "vi",
-        "translationOf": "app-pactly",
-        "status": "published",
-        "data": {
-          "name": "Pactly: B2B Company Pricing",
-          "tagline": "Cho mỗi company và location B2B đúng mức giá đã thoả thuận, vượt giới hạn catalog của Shopify. Dành cho cửa hàng bán sỉ trên Shopify Companies không dùng Plus.",
-          "badge": "Giá B2B",
-          "sort_order": 5,
-          "app_store_url": "https://apps.shopify.com/pactly-b2b-company-pricing",
-          "seo_title": "Pactly: B2B Company Pricing — bảng giá B2B cho Shopify Companies",
-          "seo_description": "Thêm các mức giá B2B trên Shopify Companies cho gói Basic, Grow và Advanced, gán theo company hoặc location, có giá cố định và nhập CSV.",
-          "features": [
-            { "title": "Mức giá từ giảm toàn shop, theo collection và theo sản phẩm", "description": "Biến mỗi thoả thuận thành một mức giá dùng lại được." },
-            { "title": "Gán mức giá cho cả company hoặc từng location", "description": "Gán hàng loạt trong một bảng, ghi đè theo location." },
-            { "title": "Giá cố định theo variant, nhập và xuất CSV", "description": "Đặt giá hợp đồng chính xác đến từng xu." },
-            { "title": "Khách B2B thấy giá của mình trên trang sản phẩm và trả đúng giá đó", "description": "Kiểm tra trước giá của bất kỳ khách nào trong simulator." }
-          ],
-          "hero": [
-            { "_type": "block", "_key": "pc-vi-h1", "style": "normal", "children": [{ "_type": "span", "_key": "pc-vi-h1s", "text": "Mỗi khách B2B một mức giá đã thoả thuận." }] }
           ]
         }
       },

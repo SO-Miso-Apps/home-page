@@ -11,10 +11,8 @@ import { writeFile } from "node:fs/promises";
 
 const HANDLES = [
   "so-operations-suite-with-ai",
-  "so-sticky-add-to-cart",
   "so-history-revert",
   "so-shipping-rules",
-  "pactly-b2b-company-pricing",
   "so-resale-ledger",
 ];
 

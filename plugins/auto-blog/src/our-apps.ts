@@ -3,10 +3,14 @@
  * on the Shopify App Store. Comparison posts add one of these as a contender only
  * when the post's category is in its `niches`.
  *
- * Facts (pricing, features, ratings) checked on the App Store listings on 2026-11-03 (Pactly and SO: Shipping rules on 2026-11-04). Update this file when a
+ * Facts (pricing, features, ratings) checked on the App Store listings on 2026-11-23. Update this file when a
  * listing, price or feature changes, or when a new app goes live. Never list an
- * app here before its App Store page is public. SO: Resale Ledger added from its
- * listing on 2026-12-04.
+ * app here before its App Store page is public, and take it out when the listing
+ * says "This app is not currently available on the Shopify App Store"
+ * (SO: Sticky Add To Cart and Pactly: B2B Company Pricing, removed 2026-11-23).
+ * SO: Resale Ledger added from its listing on 2026-12-04. Names and ratings rechecked on
+ * the listings on 2026-12-08 (the history app is listed as "SO: Product History - Revert"
+ * and the consignment app as "Resale Ledger: Consignment").
  */
 
 import { BRAND } from "./brand.js";
@@ -39,7 +43,7 @@ export const OUR_APPS: OurApp[] = [
 			"price drop alerts",
 			"low stock alerts",
 		],
-		rating: "No reviews yet",
+		rating: "5.0 (10 reviews)",
 		pricing: "Free (no paid plans listed).",
 		features: [
 			"Wishlists for guests that carry over when the shopper signs in",
@@ -50,27 +54,8 @@ export const OUR_APPS: OurApp[] = [
 			"Shareable wishlists and POS support",
 		],
 		limits: [
-			"Launched in October 2026, so it has few or no reviews yet",
+			"Launched in October 2026, so it has only a few reviews so far (5.0 from 10 reviews on 2026-12-08)",
 			"Focused on wishlists and stock or price alerts, not a full email marketing tool",
-		],
-	},
-	{
-		name: "SO: Sticky Add To Cart",
-		publisher: "Miso Apps",
-		url: "https://apps.shopify.com/so-sticky-add-to-cart",
-		niches: ["sticky add to cart apps", "sticky cart bar", "product page buy button bar"],
-		rating: "No reviews yet",
-		pricing: "Free (no paid plans listed).",
-		features: [
-			"Sticky bar with Add to Cart and Buy Now buttons",
-			"Keeps variant and quantity choices in sync with the main product form",
-			"Adjustable size, position, colors and text for mobile and desktop",
-			"Multi-language text",
-			"Wishlist button inside the bar",
-		],
-		limits: [
-			"Few reviews so far",
-			"Does one job (the sticky bar); it is not an upsell or cart drawer app",
 		],
 	},
 	{
@@ -88,17 +73,25 @@ export const OUR_APPS: OurApp[] = [
 		pricing:
 			"Free plan (unlimited rules, 200 tags a month, 500 bulk and 500 cleaner operations a month, 10 AI rule generations). Basic $4.99/month or $49.99/year. Pro $14.99/month or $144.99/year (unlimited, plus backup and revert). 7-day free trial on paid plans.",
 		features: [
-			"Rule-based auto tagging for orders, customers and products",
+			"Rule-based auto tagging for orders, customers and products, on new and updated records or on an hourly, daily, weekly or monthly schedule",
+			"Conditions on order fields (for example totals, payment and fulfillment status, source name, discount codes, shipping address, line item SKU or vendor), customer fields (total spent, order count, location, marketing consent) and product fields (title, vendor, product type, tags, variant price, inventory quantity, status)",
 			"Describe a rule in plain language and AI drafts it",
 			"Bulk add, replace, merge and clean up tags",
 			"Backdated runs that tag historical records",
 			"120+ prebuilt workflows; works with Shopify Flow and Klaviyo",
 			"Backup and revert of tag changes on the Pro plan",
 		],
-		limits: ["Small number of reviews so far", "Tagging focused; not a general workflow builder"],
+		limits: [
+			"Small number of reviews so far",
+			"Tagging focused; not a general workflow builder",
+			"No collection condition for product rules",
+			"Backdated and scheduled order runs cover open orders and read core order fields only (totals, status, payment, shipping address, tags), so rules on source name, discount codes or line items tag new orders only",
+			"Stock changes alone do not re-check a product; stock-based product tags need a scheduled rule",
+			"Backdated runs count toward the monthly tag allowance (200 on Free, 2,000 on Basic, unlimited on Pro)",
+		],
 	},
 	{
-		name: "SO: Product History & Revert",
+		name: "SO: Product History - Revert",
 		publisher: "Miso Apps",
 		url: "https://apps.shopify.com/so-history-revert",
 		niches: [
@@ -108,51 +101,27 @@ export const OUR_APPS: OurApp[] = [
 			"store audit log",
 			"restore deleted products",
 		],
-		rating: "5.0 (5 reviews)",
+		rating: "5.0 (3 reviews)",
 		pricing:
-			"Free (10 products tracked, 1 month of history, 10 reverts a month). Starter $7.99/month, Growth $12.99/month, Scale $17.99/month, Enterprise $34.99/month (up to 15,000 products and 24 months of history); yearly prices available. 7-day free trial on paid plans.",
+			"Free (10 products tracked, 1 month of history, 10 reverts a month). Starter $7.99/month or $79.99/year (30 products, 3 months of history, restore deleted products). Growth $12.99/month or $129.99/year (100 products, 6 months). Scale $17.99/month or $179.99/year (2,000 products, 12 months, email alerts on changes and reverts, bulk restore to an earlier point). Enterprise $34.99/month or $349.99/year (15,000 products, 24 months). Unlimited one-click reverts on paid plans. 7-day free trial on paid plans.",
 		features: [
 			"Logs changes to products, variants, images, metafields, SEO, tags and collections",
-			"Old and new values side by side",
+			"Old and new values side by side, word by word and image by image",
+			"Names the staff member for product creations, deletions, status and publishing changes, and for edits made inside the app (other edits are logged with the author shown as Unknown)",
 			"Revert one field, one edit, or many changes at once",
 			"Roll a product back to an earlier point in time",
 			"Restore deleted products as drafts with variants, images and collections",
 		],
 		limits: [
+			"Tracks products automatically, up to the plan's product limit (there is no picker to choose which products); changes to untracked products are not recorded",
+			"A deleted product can be restored only if it was tracked before it was deleted, and restoring deleted products needs a paid plan",
 			"Covers products only, not a full store backup (orders, customers, theme)",
-			"Tracked-product limits on each plan",
+			"Tracked-product limits on each plan (10 products on the free plan)",
+			"English only",
 		],
 	},
 	{
-		name: "Pactly: B2B Company Pricing",
-		publisher: "Miso Apps",
-		url: "https://apps.shopify.com/pactly-b2b-company-pricing",
-		niches: [
-			"b2b pricing apps",
-			"wholesale pricing apps",
-			"customer-specific pricing",
-			"company and location price lists",
-			"tiered pricing for shopify b2b companies",
-		],
-		rating: "No reviews yet",
-		pricing:
-			"Free (1 price tier, up to 10 company locations, storewide % off). Starter $19/month or $190/year (5 price tiers, 200 company locations, collection and product % rules on up to 20 collections, fixed variant prices, CSV import and export). Growth $39/month or $390/year (unlimited tiers and company locations, rules on up to 100 collections, priority support). 14-day free trial on paid plans.",
-		features: [
-			"Negotiated price tiers on top of Shopify's native Companies feature, past the 3-catalog limit outside Shopify Plus",
-			"Tiers that combine storewide, collection and product discounts",
-			"Assign a tier to a whole company or to single locations, in bulk",
-			"Fixed net prices per variant and tier, with CSV import and export",
-			"Logged-in buyers see their prices on product pages; one automatic discount charges the same prices at checkout",
-			"A simulator that shows what a buyer pays and which rule set the price",
-			"Available in English, Vietnamese, French, German, Spanish, Italian, Portuguese (Brazil), Dutch, Japanese and Chinese (Simplified)",
-		],
-		limits: [
-			"Launched in November 2026, so it has no reviews yet",
-			"Built on Shopify's Companies (B2B) feature; it prices company buyers, not general customer tags or segments",
-		],
-	},
-	{
-		name: "SO: Shipping rules",
+		name: "SO: Shipping rules | ETA",
 		publisher: "Miso Apps",
 		url: "https://apps.shopify.com/so-shipping-rules",
 		niches: [
@@ -162,23 +131,23 @@ export const OUR_APPS: OurApp[] = [
 			"conditional shipping rates",
 			"estimated delivery date apps",
 		],
-		rating: "No reviews yet",
+		rating: "5.0 (2 reviews)",
 		pricing: "Free (no paid plans listed).",
 		features: [
 			"Hide, show, rename or reorder any delivery method at checkout",
-			"36 conditions across address, cart, products, customer and time (for example country, zip code, cart total, weight, collections, customer tags, B2B status, time of day)",
+			"34 conditions across address, cart, products, customer and time (for example country, zip code, cart total, weight, collections, customer tags, B2B status, time of day)",
 			"Visual rule builder with AND/OR groups, no code or scripts",
 			"Estimated delivery dates based on delivery days and order cutoff",
 			"Export rules to a file and import them into other stores",
 		],
 		limits: [
-			"Launched in October 2026, so it has no reviews yet",
+			"Launched in October 2026, so it has two reviews so far",
 			"Controls which existing delivery methods show and how; it does not calculate carrier rates or print labels",
 			"English only",
 		],
 	},
 	{
-		name: "SO: Resale Ledger",
+		name: "Resale Ledger: Consignment",
 		publisher: "Miso Apps",
 		url: "https://apps.shopify.com/so-resale-ledger",
 		niches: [

@@ -18,9 +18,7 @@ export interface Listing {
 
 // Listings Shopify has moved to a new handle, for app_store_url values still
 // saved in the CMS under the old one.
-const MOVED: Record<string, string> = {
-  "tierly-b2b-company-pricing": "pactly-b2b-company-pricing",
-};
+const MOVED: Record<string, string> = {};
 
 const listings = appStoreMedia as Record<string, Listing>;
 
