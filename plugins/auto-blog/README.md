@@ -27,6 +27,23 @@ Admin → **Auto Blog**: Claude API key (stored encrypted with
 `EMDASH_ENCRYPTION_KEY`), schedule (UTC weekdays and hour), draft or publish,
 model, topic queue (optional `howto:`, `feature:`, `research:` … prefixes), editor brief, "Write a post now", and the run log.
 
+## Pre-written posts
+
+Posts written ahead of time (for example while the API key is capped) can be
+queued in the plugin's KV, as EmDash `options` rows:
+
+- `plugin:auto-blog:prewritten:index`: `[{ "id", "day": "YYYY-MM-DD", "type", "title" }]`
+- `plugin:auto-blog:prewritten:post:<id>`: the post in the writer's JSON shape
+  (`title`, `url_slug`, `excerpt`, `seo_title`, `seo_description`, `tags`,
+  `body_markdown`).
+
+A run (scheduled or "Write a post now") publishes the earliest queued post
+whose day has come, with no API call, through the same steps as a generated
+post (Portable Text, cover, category, tags, publish), then removes it from the
+queue. An invalid post is dropped with the reason in the run log. With nothing
+due, the run writes with Claude as usual. The admin page shows the queue size
+and the next and last queued posts (`src/prewritten.ts`).
+
 ## Shared between themivo.com and misoapps.com
 
 The same plugin runs in two repos:

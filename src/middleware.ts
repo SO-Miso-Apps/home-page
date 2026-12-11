@@ -4,6 +4,13 @@ import { DEFAULT_LANG, splitLang } from "./i18n";
 // Admin and API routes keep whatever path shape their clients send.
 const NO_SLASH_REDIRECT = /^\/(_emdash|api)(\/|$)/;
 
+// App pages taken off the site (the listing was removed from the App Store).
+const RETIRED_APP_PAGES = new Set([
+  "/apps/pactly-b2b-company-pricing",
+  "/apps/tierly-b2b-company-pricing",
+  "/apps/so-sticky-add-to-cart",
+]);
+
 // /vi/* renders the same page files as the English routes: strip the prefix,
 // rewrite, and leave the language on `locals` for the page to read. Astro.url
 // then holds the unprefixed path, so pages build language-aware links with
@@ -23,6 +30,13 @@ export const onRequest = defineMiddleware((context, next) => {
   }
 
   const { lang, path } = splitLang(pathname);
+
+  // Retired apps: their pages go to the home page in the same language
+  // (so-llms-txt is handled the same way by EmDash redirects in the admin).
+  if (RETIRED_APP_PAGES.has(path)) {
+    return context.redirect(lang === DEFAULT_LANG ? "/" : `/${lang}`, 308);
+  }
+
   context.locals.lang = lang;
   if (lang === DEFAULT_LANG) return next();
   return next(`${path}${search}`);

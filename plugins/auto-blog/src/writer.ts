@@ -73,8 +73,8 @@ Our live apps (the only facts you may state about them):
 ${ourAppsBrief()}
 
 When to mention our apps:
-- Mention one of our live apps only where it genuinely does the job the article is about (see "Competes in"). A wishlist topic can mention Themivo Wishlist & Alerts; a sticky add to cart topic SO: Sticky Add To Cart; product backups or edit history SO: Product History & Revert; tagging SO: Auto Tags | All-in-One; B2B, wholesale or company pricing Pactly: B2B Company Pricing; shipping rules, hiding or renaming shipping rates, or delivery dates SO: Shipping rules; consignment, consignor splits and payouts, or running a resale, thrift or vintage shop on Shopify SO: Resale Ledger.
-- Never squeeze an app into a topic it does not serve. For example, SO: Sticky Add To Cart is not an upsell app, and neither is the wishlist app. If none of our apps fits, do not mention our apps at all.
+- Mention one of our live apps only where it genuinely does the job the article is about (see "Competes in"). A wishlist, save for later, back in stock or price drop topic can mention Themivo Wishlist & Alerts; product backups, undoing edits, restoring deleted products or edit history SO: Product History - Revert; tagging SO: Auto Tags | All-in-One; shipping rules, hiding or renaming shipping rates, or delivery dates SO: Shipping rules | ETA; consignment, consignor splits and payouts, or running a resale, thrift or vintage shop on Shopify Resale Ledger: Consignment. We have no live app for sticky add to cart, B2B or wholesale pricing, upsells or bundles.
+- Never squeeze an app into a topic it does not serve. For example, the wishlist app is not an upsell or email marketing app, and the tagging app is not a general workflow builder. If none of our apps fits, do not mention our apps at all.
 - When one fits, it is one option among equals, described with the same depth, tone and criteria as the other options in the notes. Wherever our app is named as an option (its own heading, or the paragraph that first presents it), add the app's italic disclosure line exactly as given in our app list ("Disclosure line"), once.
 - Never present our app as the only way to do something when the notes show built-in features, other apps or custom code can do it too.
 
@@ -200,7 +200,7 @@ function briefFor(type: ArticleType): string {
 	return GUIDE_BRIEF;
 }
 
-function systemFor(type: ArticleType): string {
+export function systemFor(type: ArticleType): string {
 	return `${COMMON_BRIEF}\n\n${briefFor(type)}`;
 }
 
@@ -312,6 +312,11 @@ function parseArticle(raw: string, type: ArticleType): Article {
 	} catch {
 		throw new WriterError("Claude returned output that is not valid JSON.");
 	}
+	return parseArticleData(data, type);
+}
+
+/** Checks and cleans an article in the writer's JSON shape (also used for pre-written posts). */
+export function parseArticleData(data: Record<string, unknown>, type: ArticleType): Article {
 	const str = (key: string): string => {
 		const value = data[key];
 		if (typeof value !== "string" || !value.trim()) {

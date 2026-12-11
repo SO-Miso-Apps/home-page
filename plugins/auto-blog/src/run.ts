@@ -19,6 +19,7 @@ import { planPost } from "./plan.js";
 import { researchTopic } from "./research.js";
 import type { CoverMedia } from "./cover.js";
 import { articleToPortableText } from "./tables.js";
+import { duePrewritten, removePrewritten } from "./prewritten.js";
 import { CATEGORIES, type Article, WriterError, writeArticle } from "./writer.js";
 
 const COLLECTION = "posts";
@@ -219,67 +220,85 @@ export async function runOnce(ctx: PluginContext, trigger: Trigger): Promise<Run
 			await ctx.kv.set(KV_LAST_SCHEDULED_DAY, utcDay(new Date()));
 		}
 
-		const apiKey = await getApiKey(ctx);
-		if (!apiKey) {
-			throw new WriterError("No Claude API key. Add one in Auto Blog settings.");
-		}
 		const content = ctx.content;
 		if (!content?.create) {
 			throw new WriterError("The plugin is missing the content:write capability.");
 		}
-
-		topic = await nextTopic(ctx, settings);
-		const queuedTopic = topic;
-		const posts = await existingPosts(ctx);
-		const titles = posts.map((p) => p.title);
 		const today = new Date();
 
-		// 1. Settle the topic and its type. A queued topic may carry a type prefix
-		// ("feature: ..."); otherwise Claude classifies it, or picks a fresh topic
-		// of the type the blog has least of against the target mix.
-		const queued = topic ? parseQueuedTopic(topic) : null;
+		// 0. A pre-written post whose day has come goes out first, with no API call.
+		const prewritten = await duePrewritten(ctx, utcDay(today));
+		let queuedTopic: string | null = null;
 		let plan: { topic: string; type: ArticleType; angle: string; inputTokens: number; outputTokens: number };
-		if (queued?.type) {
-			plan = { topic: queued.topic, type: queued.type, angle: "", inputTokens: 0, outputTokens: 0 };
+		let researchTokens = { input: 0, output: 0 };
+		let result: { article: Article; model: string; inputTokens: number; outputTokens: number };
+
+		if (prewritten) {
+			const { entry, article } = prewritten;
+			plan = { topic: article.title, type: entry.type, angle: "", inputTokens: 0, outputTokens: 0 };
+			result = { article, model: "pre-written", inputTokens: 0, outputTokens: 0 };
 		} else {
-			plan = await planPost({
+			const apiKey = await getApiKey(ctx);
+			if (!apiKey) {
+				throw new WriterError("No Claude API key. Add one in Auto Blog settings.");
+			}
+
+			topic = await nextTopic(ctx, settings);
+			queuedTopic = topic;
+			const posts = await existingPosts(ctx);
+			const titles = posts.map((p) => p.title);
+
+			// 1. Settle the topic and its type. A queued topic may carry a type prefix
+			// ("feature: ..."); otherwise Claude classifies it, or picks a fresh topic
+			// of the type the blog has least of against the target mix.
+			const queued = topic ? parseQueuedTopic(topic) : null;
+			if (queued?.type) {
+				plan = { topic: queued.topic, type: queued.type, angle: "", inputTokens: 0, outputTokens: 0 };
+			} else {
+				plan = await planPost({
+					apiKey,
+					model: settings.model,
+					topic: queued?.topic ?? null,
+					wantedType: nextTypeByMix(await typesOf(ctx, posts)),
+					existingTitles: titles,
+					brief: settings.brief,
+					timeoutMs: PLAN_BUDGET_MS,
+				});
+			}
+			// Logged if research or writing fails.
+			topic = plan.topic;
+			articleType = plan.type;
+
+			// 2. Research, so facts about apps, Shopify and studies are real.
+			const research = await researchTopic({
 				apiKey,
 				model: settings.model,
-				topic: queued?.topic ?? null,
-				wantedType: nextTypeByMix(await typesOf(ctx, posts)),
-				existingTitles: titles,
+				topic: plan.topic,
+				type: plan.type,
+				angle: plan.angle,
 				brief: settings.brief,
-				timeoutMs: PLAN_BUDGET_MS,
+				timeoutMs: RESEARCH_BUDGET_MS,
+				today,
+			});
+
+			researchTokens = { input: research.inputTokens, output: research.outputTokens };
+
+			// 3. Write the article from the research notes.
+			result = await writeArticle({
+				apiKey,
+				model: settings.model,
+				topic: plan.topic,
+				type: plan.type,
+				angle: plan.angle,
+				research: research.notes,
+				existingPosts: posts,
+				brief: settings.brief,
+				timeoutMs: Math.max(60_000, RUN_BUDGET_MS - (Date.now() - startedAt)),
+				today,
 			});
 		}
 		topic = plan.topic;
 		articleType = plan.type;
-
-		// 2. Research, so facts about apps, Shopify and studies are real.
-		const research = await researchTopic({
-			apiKey,
-			model: settings.model,
-			topic: plan.topic,
-			type: plan.type,
-			angle: plan.angle,
-			brief: settings.brief,
-			timeoutMs: RESEARCH_BUDGET_MS,
-			today,
-		});
-
-		// 3. Write the article from the research notes.
-		const result = await writeArticle({
-			apiKey,
-			model: settings.model,
-			topic: plan.topic,
-			type: plan.type,
-			angle: plan.angle,
-			research: research.notes,
-			existingPosts: posts,
-			brief: settings.brief,
-			timeoutMs: Math.max(60_000, RUN_BUDGET_MS - (Date.now() - startedAt)),
-			today,
-		});
 		const { article } = result;
 
 		// EmDash builds the URL slug from the title at creation and keeps it after
@@ -294,6 +313,7 @@ export async function runOnce(ctx: PluginContext, trigger: Trigger): Promise<Run
 			...(BRAND.fields.seoTitle ? { [BRAND.fields.seoTitle]: article.seoTitle } : {}),
 			...(BRAND.fields.seoDescription ? { [BRAND.fields.seoDescription]: article.seoDescription } : {}),
 		});
+		if (prewritten) await removePrewritten(ctx, prewritten.entry.id);
 
 		let featuredImage: CoverMedia | null = null;
 		try {
@@ -350,8 +370,8 @@ export async function runOnce(ctx: PluginContext, trigger: Trigger): Promise<Run
 			type: plan.type,
 			model: result.model,
 			tokens: {
-				input: plan.inputTokens + research.inputTokens + result.inputTokens,
-				output: plan.outputTokens + research.outputTokens + result.outputTokens,
+				input: plan.inputTokens + researchTokens.input + result.inputTokens,
+				output: plan.outputTokens + researchTokens.output + result.outputTokens,
 			},
 			durationMs: Date.now() - startedAt,
 		};

@@ -2,6 +2,7 @@ import type { PluginContext } from "emdash";
 
 import { ARTICLE_TYPES, TYPE_INFO } from "./article-types.js";
 import { backfillCovers } from "./backfill.js";
+import { readPrewrittenIndex } from "./prewritten.js";
 import { isRunning, nextTopic, readLog, runOnce } from "./run.js";
 import { MODELS, WEEKDAYS, getApiKey, loadSettings, parseDays, topicQueue } from "./settings.js";
 
@@ -26,11 +27,12 @@ function formatWhen(iso: string): string {
 }
 
 async function renderPage(ctx: PluginContext): Promise<BlockResponse> {
-	const [settings, hasKey, log, running] = await Promise.all([
+	const [settings, hasKey, log, running, prewritten] = await Promise.all([
 		loadSettings(ctx),
 		getApiKey(ctx).then(Boolean),
 		readLog(ctx),
 		isRunning(ctx),
+		readPrewrittenIndex(ctx),
 	]);
 	const queue = topicQueue(settings.topics);
 	const upcoming = await nextTopic(ctx, settings);
@@ -61,9 +63,18 @@ async function renderPage(ctx: PluginContext): Promise<BlockResponse> {
 			items: [
 				{ label: "Schedule", value: settings.enabled ? "On" : "Off" },
 				{ label: "Topics queued", value: String(queue.length) },
+				{ label: "Pre-written posts", value: String(prewritten.length) },
 				{ label: "Recent posts written", value: String(written) },
 			],
 		},
+		...(prewritten.length > 0
+			? [
+					{
+						type: "section",
+						text: `Pre-written posts go out first, one per run, no API credit used. Next: ${prewritten[0].title} (from ${prewritten[0].day}). Last: ${prewritten[prewritten.length - 1].title} (from ${prewritten[prewritten.length - 1].day}). After that, Claude writes from the topic queue.`,
+					},
+				]
+			: []),
 		{
 			type: "section",
 			text: upcoming
