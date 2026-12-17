@@ -26,6 +26,10 @@
   ],
   "images": { "binding": "IMAGES" },
   "triggers": { "crons": ["* * * * *"] },
-  "routes": [{ "pattern": "misoapps.com", "custom_domain": true }],
+  // www only exists to redirect to the apex; src/worker.ts does the 301.
+  "routes": [
+    { "pattern": "misoapps.com", "custom_domain": true },
+    { "pattern": "www.misoapps.com", "custom_domain": true }
+  ],
   "workers_dev": true
 }
